@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoTrack – Sustainable Learning Platform</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --secondary: #a5d6a7;
+      --bg: #f1f8e9;
+      --white: #fff;
+      --gray: #e0e0e0;
+      --danger: #c62828;
+      --info: #1565c0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: #333;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .nav-btn {
+      padding: 0.4rem 0.9rem;
+      background-color: var(--secondary);
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .nav-btn.primary {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    .nav-user {
+      margin-left: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section {
+      margin-bottom: 1.5rem;
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .section p {
+      margin: 0.25rem 0;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background-color: var(--secondary);
+    }
+
+    .progress-bar {
+      background-color: var(--gray);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 20px;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+      background-color: var(--primary);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 380px;
+      padding: 0.4rem 0.5rem;
+      margin: 0.25rem 0 0.5rem 0;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      margin-top: 0.25rem;
+    }
+
+    .btn.secondary {
+      background-color: var(--info);
+    }
+
+    .btn.small {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+      margin-right: 0.25rem;
+    }
+
+    .message {
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+
+    .error {
+      color: var(--danger);
+    }
+
+    .success {
+      color: var(--primary);
+    }
+
+    .status {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.3rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }th, td {
+      padding: 0.4rem;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f5f5f5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.8rem;
+      background: var(--gray);
+      color: #333;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0.8rem 1rem;
+      }
+      .container {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 EcoTrack – Sustainable Learning Platform</h1>
+  <nav>
+    <button class="nav-btn primary" onclick="switchPage('homePage')">Home</button>
+    <button class="nav-btn" onclick="switchPage('authPage')">Login / Register</button>
+    <button class="nav-btn" onclick="switchPage('dashboardPage')">Dashboard</button>
+    <button class="nav-btn" onclick="switchPage('adminPage')">Admin</button>
+    <span class="nav-user" id="navUserInfo"></span>
+    <button class="nav-btn" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page active">
+    <div class="section">
+      <h2>🏁 Project Overview</h2>
+      <p><strong>EcoTrack</strong> is a web app that helps users learn sustainable practices, log eco-friendly activities, and track their personal sustainability score.</p>
+      <p>This aligns with <span class="badge">Sustainable Development</span> goals like responsible consumption, climate action, and awareness.</p>
+    </div>
+
+    <div class="section grid-2">
+      <div>
+        <h2>📘 Lessons on Sustainable Living</h2>
+        <p>Short learning modules:</p>
+        <ul>
+          <li>♻️ Reducing Waste & Segregation</li>
+          <li>☀️ Introduction to Renewable Energy</li>
+          <li>🚲 Eco-Friendly Transportation</li>
+          <li>🚿 Smart Water Usage</li>
+        </ul>
+      </div>
+      <div>
+        <h2>🔧 Projects & Challenges</h2>
+        <ul>
+          <li>🌱 Start a Home Composting System</li>
+          <li>⚡️ Calculate Your Household Energy Footprint</li>
+          <li>🛍 Create a Zero-Waste Shopping Plan</li>
+          <li>💧 Track a Week of Water Savings</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📊 Your Sustainability Progress</h2>
+      <p>Total Eco Points Collected (from activities): <strong><span id="homeTotalPoints">0</span></strong></p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="homeProgressFill"></div>
+      </div>
+      <div class="label-row">
+        <span>0%</span><span id="homeProgressLabel">0%</span><span>100%</span>
+      </div>
+      <p class="status">Goal: Reach 100 points by doing small, daily sustainable actions.</p>
+    </div>
+  </div>
+
+  <!-- AUTH PAGE -->
+  <div id="authPage" class="page">
+    <div class="section">
+      <h2>🔐 User Authentication</h2>
+      <p>Register or login to start tracking your sustainable activities.</p>
+      <div class="grid-2">
+        <!-- Register -->
+        <div>
+          <h3>🆕 Register</h3>
+          <form id="registerForm">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your name" required />
+
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="e.g. user@example.com" required />
+
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Min 6 characters" required />
+
+            <button type="submit" class="btn">Register</button>
+            <div id="registerMessage" class="message"></div>
+          </form>
+        </div>
+
+        <!-- Login -->
+        <div>
+          <h3>✅ Login</h3>
+          <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Registered email" required />
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Your password" required />
+            <button type="submit" class="btn secondary">Login</button>
+            <div id="loginMessage" class="message"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" class="page">
+    <div class="section">
+      <h2>📂 Eco Activity Dashboard</h2>
+      <p id="welcomeUserText">Please login to see your dashboard.</p>
+    </div>
+
+    <div class="section">
+      <h2>➕ Add / Update Activity</h2>
+      <form id="activityForm">
+        <label>Activity Name</label>
+        <input type="text" id="activityName" placeholder="e.g. Recycled paper, used bicycle" />
+
+        <label>Category</label>
+        <select id="activityCategory">
+          <option value="">Select a category</option>
+          <option value="Recycling">Recycling</option>
+          <option value="Energy Saving">Energy Saving</option>
+          <option value="Water Conservation">Water Conservation</option>
+          <option value="Transport">Transport</option>
+        </select>
+
+        <label>Eco Points (1-50)</label>
+        <input type="number" id="activityPoints" placeholder="e.g. 10" min="1" max="50" />
+
+        <button type="submit" class="btn" id="activitySubmitBtn">Add Activity</button>
+        <div id="activityMessage" class="message"></div>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>📋 Your Activities (CRUD)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th>Category</th>
+            <th>Points</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="activityTableBody">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+      <p class="status">You can <strong>Create</strong>, <strong>Read</strong>, <strong>Update</strong>, and <strong>Delete</strong> your activities.</p>
+    </div>
+
+    <div class="section">
+      <h2>🌐 Daily Sustainability Tip (API Integration)</h2>
+      <p id="tipText">Click the button to load a sustainability tip from an external API (demo).</p>
+      <button class="btn secondary" onclick="loadTip()">Load Tip</button>
+      <p id="tipStatus" class="status"></p>
+    </div>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div id="adminPage" class="page">
+    <div class="section">
+      <h2>🛠 Admin Overview</h2>
+      <p>This page simulates an admin view for managing content and tracking engagement.</p>
+    </div>
+
+    <div class="section grid-2">
+      <div>
+        <h2>📝 Manage Learning Content</h2>
+        <label>New Lesson Title</label>
+        <input type="text" id="adminLessonInput" placeholder="e.g. Solar Energy Basics" />
+        <button class="btn small" onclick="adminAddLesson()">Add Lesson</button>
+        <p class="status" id="adminLessonStatus"></p>
+      </div>
+      <div>
+        <h2>📚 Manage Project Ideas</h2>
+        <label>New Project Idea</label>
+        <input type="text" id="adminProjectInput" placeholder="e.g. College Plastic Audit" />
+        <button class="btn small" onclick="adminAddProject()">Add Project</button>
+        <p class="status" id="adminProjectStatus"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📈 Engagement Summary</h2>
+      <p>Total registered users (frontend count): <strong><span id="adminUserCount">0</span></strong></p>
+      <p>Total activities logged: <strong><span id="adminActivityCount">0</span></strong></p>
+      <p>Average eco points per user (approx): <strong><span id="adminAveragePoints">0</span></strong></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 FEDF-PS50 | EcoTrack – Empowering Green Futures Through Education
+</footer>
+
+<script>
+  // ====== GLOBAL STATE WITH LOCAL STORAGE ======
+  let currentUser = null;
+  let editIndex = null; // For editing activities
+  const GOAL_POINTS = 100;
+
+  function getUsers() {
+    return JSON.parse(localStorage.getItem('ecoUsers') || '[]');
+  }
+
+  function setUsers(users) {
+    localStorage.setItem('ecoUsers', JSON.stringify(users));
+  }
+
+  function getUserActivities(email) {
+    return JSON.parse(localStorage.getItem('ecoActivities_' + email) || '[]');
+  }
+
+  function setUserActivities(email, activities) {
+    localStorage.setItem('ecoActivities_' + email, JSON.stringify(activities));
+  }
+
+  function getTotalActivitiesAllUsers() {
+    const users = getUsers();
+    let total = 0;
+    users.forEach(u => {
+      const acts = getUserActivities(u.email);
+      total += acts.length;
+    });
+    return total;
+  }
+
+  function getTotalPointsForUser(email) {
+    const acts = getUserActivities(email);
+    return acts.reduce((sum, a) => sum + (Number(a.points) || 0), 0);
+  }
+
+  // ====== NAVIGATION ======
+  function switchPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(pageId);
+    if (el) el.classList.add('active');
+  }
+
+  function updateNavUserInfo() {
+    const navUserInfo = document.getElementById('navUserInfo');
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (currentUser) {
+      navUserInfo.textContent = 'Logged in as: ' + currentUser.name;
+      logoutBtn.style.display = 'inline-block';
+    } else {
+      navUserInfo.textContent = '';
+      logoutBtn.style.display = 'none';
+    }
+  }
+
+  function logout() {
+    currentUser = null;
+    localStorage.removeItem('ecoCurrentUser');
+    updateNavUserInfo();
+    renderDashboard();
+    renderHomeProgress();
+    renderAdminStats();
+    switchPage('homePage');
+  }
+
+  // ====== AUTHENTICATION ======
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value.trim();
+    const msg = document.getElementById('registerMessage');
+
+    msg.textContent = '';
+    msg.className = 'message';
+
+    if (!name || !email || !password) {
+      msg.textContent = 'All fields are required.';
+      msg.classList.add('error');
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      msg.textContent = 'Please enter a valid email.';
+      msg.classList.add('error');
+      return;
+    }
+
+    if (password.length < 6) {
+      msg.textContent = 'Password must be at least 6 characters.';
+      msg.classList.add('error');
+      return;
+    }
+
+    const users = getUsers();
+    const exists = users.find(u => u.email === email);
+
+    if (exists) {
+      msg.textContent = 'User already exists. Please login.';
+      msg.classList.add('error');
+      return;
+    }
+
+    users.push({ name, email, password });
+    setUsers(users);
+
+    msg.textContent = 'Registration successful! You can now login.';
+    msg.classList.add('success');
+
+    document.getElementById('regName').value = '';
+    document.getElementById('regEmail').value = '';
+    document.getElementById('regPassword').value = '';
+
+    renderAdminStats();
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    const msg = document.getElementById('loginMessage');
+
+    msg.textContent = '';
+    msg.className = 'message';
+
+    if (!email || !password) {
+      msg.textContent = 'Email and password are required.';
+      msg.classList.add('error');
+      return;
+    }
+
+    const users = getUsers();
+    const found = users.find(u => u.email === email && u.password === password);
+
+    if (!found) {
+      msg.textContent = 'Invalid email or password.';
+      msg.classList.add('error');
+      return;
+    }
+
+    currentUser = found;
+    localStorage.setItem('ecoCurrentUser', JSON.stringify(currentUser));
+
+    msg.textContent = 'Login successful!';
+    msg.classList.add('success');
+
+    updateNavUserInfo();
+    renderDashboard();
+    renderHomeProgress();
+    renderAdminStats();
+
+    // Small UI pause then go to dashboard (keeps message readable)
+    setTimeout(() => {
+      switchPage('dashboardPage');
+      msg.textContent = '';
+    }, 600);
+  });
+
+  // ====== ACTIVITIES (CRUD) ======
+  document.getElementById('activityForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('activityName').value.trim();
+    const category = document.getElementById('activityCategory').value;
+    const points = parseInt(document.getElementById('activityPoints').value, 10);
+    const msg = document.getElementById('activityMessage');
+
+    msg.textContent = '';
+    msg.className = 'message';
+
+    if (!currentUser) {
+      msg.textContent = 'Please login to add activities.';
+      msg.classList.add('error');
+      return;
+    }
+
+    if (!name || !category || isNaN(points)) {
+      msg.textContent = 'Please fill all activity details.';
+      msg.classList.add('error');
+      return;
+    }
+
+    if (points < 1 || points > 50) {
+      msg.textContent = 'Points must be between 1 and 50.';
+      msg.classList.add('error');
+      return;
+    }
+
+    let activities = getUserActivities(currentUser.email);
+
+    if (editIndex !== null) {
+      activities[editIndex] = { name, category, points };
+      msg.textContent = 'Activity updated successfully.';
+    } else {
+      activities.push({ name, category, points });
+      msg.textContent = 'Activity added successfully.';
+    }
+
+    msg.classList.add('success');
+    setUserActivities(currentUser.email, activities);
+
+    document.getElementById('activityName').value = '';
+    document.getElementById('activityCategory').value = '';
+    document.getElementById('activityPoints').value = '';
+    editIndex = null;
+    document.getElementById('activitySubmitBtn').textContent = 'Add Activity';
+
+    renderDashboard();
+    renderHomeProgress();
+    renderAdminStats();
+  });
+
+  function editActivity(index) {
+    if (!currentUser) return;
+    const activities = getUserActivities(currentUser.email);
+    const act = activities[index];
+    document.getElementById('activityName').value = act.name;
+    document.getElementById('activityCategory').value = act.category;
+    document.getElementById('activityPoints').value = act.points;
+    editIndex = index;
+    document.getElementById('activitySubmitBtn').textContent = 'Update Activity';
+    document.getElementById('activityMessage').textContent = 'Editing activity...';
+    document.getElementById('activityMessage').className = 'message status';
+  }
+
+  function deleteActivity(index) {
+    if (!currentUser) return;
+    let activities = getUserActivities(currentUser.email);
+    activities.splice(index, 1);
+    setUserActivities(currentUser.email, activities);
+    renderDashboard();
+    renderHomeProgress();
+    renderAdminStats();
+  }
+
+  function renderDashboard() {
+    const welcome = document.getElementById('welcomeUserText');
+    const tbody = document.getElementById('activityTableBody');
+
+    tbody.innerHTML = '';
+
+    if (!currentUser) {
+      welcome.textContent = 'Please login to see your dashboard.';
+      return;
+    }
+
+    welcome.textContent = 'Welcome, ' + currentUser.name + '! Here are your eco activities:';
+
+    const activities = getUserActivities(currentUser.email);
+    activities.forEach((a, index) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escapeHtml(a.name)}</td>
+        <td>${escapeHtml(a.category)}</td>
+        <td>${escapeHtml(String(a.points))}</td>
+        <td>
+          <button class="btn small" onclick="editActivity(${index})">Edit</button>
+          <button class="btn small" onclick="deleteActivity(${index})">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Simple helper to prevent raw HTML injection in table cells
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  // ====== HOME PROGRESS ======
+  function renderHomeProgress() {
+    const fill = document.getElementById('homeProgressFill');
+    const label = document.getElementById('homeProgressLabel');
+    const totalPointsEl = document.getElementById('homeTotalPoints');
+
+    if (!currentUser) {
+      fill.style.width = '0%';
+      label.textContent = '0%';
+      totalPointsEl.textContent = '0';
+      return;
+    }
+
+    const total = getTotalPointsForUser(currentUser.email);
+    const percentage = Math.min(100, Math.round((total / GOAL_POINTS) * 100)); // goal GOAL_POINTS
+    fill.style.width = percentage + '%';
+    label.textContent = percentage + '%';
+    totalPointsEl.textContent = total;
+  }
+
+  // ====== ADMIN STATS ======
+  function renderAdminStats() {
+    const users = getUsers();
+    const totalUsers = users.length;
+    const totalActivities = getTotalActivitiesAllUsers();
+    let totalPoints = 0;
+    users.forEach(u => {
+      totalPoints += getTotalPointsForUser(u.email);
+    });
+
+    const avgPoints = totalUsers > 0 ? Math.round(totalPoints / totalUsers) : 0;
+
+    document.getElementById('adminUserCount').textContent = totalUsers;
+    document.getElementById('adminActivityCount').textContent = totalActivities;
+    document.getElementById('adminAveragePoints').textContent = avgPoints;
+  }
+
+  // ====== ADMIN DUMMY FUNCTIONS ======
+  function adminAddLesson() {
+    const input = document.getElementById('adminLessonInput');
+    const status = document.getElementById('adminLessonStatus');
+    if (!input.value.trim()) {
+      status.textContent = 'Please enter a lesson title.';
+      return;
+    }
+    status.textContent = 'Lesson "' + input.value.trim() + '" added (frontend demo).';
+    input.value = '';
+  }
+
+  function adminAddProject() {
+    const input = document.getElementById('adminProjectInput');
+    const status = document.getElementById('adminProjectStatus');
+    if (!input.value.trim()) {
+      status.textContent = 'Please enter a project idea.';
+      return;
+    }
+    status.textContent = 'Project "' + input.value.trim() + '" added (frontend demo).';
+    input.value = '';
+  }
+
+  // ====== API INTEGRATION (FETCH) ======
+  function loadTip() {
+    const status = document.getElementById('tipStatus');
+    const text = document.getElementById('tipText');
+    status.textContent = 'Loading tip...';
+
+    // Using a public demo API; in real project, replace with sustainability API
+    fetch('https://dummyjson.com/quotes/random')
+      .then(res => res.json())
+      .then(data => {
+        text.textContent = '🌱 ' + (data.quote || data.quoteText || JSON.stringify(data));
+        status.textContent = 'Tip loaded successfully.';
+      })
+      .catch(err => {
+        console.error(err);
+        status.textContent = 'Failed to load tip. Please try again.';
+      });
+  }
+
+  // ====== INITIAL LOAD ======
+  (function init() {
+    const savedUser = localStorage.getItem('ecoCurrentUser');
+    if (savedUser) {
+      try {
+        currentUser = JSON.parse(savedUser);
+      } catch (e) {
+        currentUser = null;
+      }
+    }
+    updateNavUserInfo();
+    renderDashboard();
+    renderHomeProgress();
+    renderAdminStats();
+  })();
+</script>
+
+</body>
+</html>
